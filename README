@@ -1,0 +1,42 @@
+# 🔍 Scanner de ports TCP (style Nmap)
+
+Scanner de ports simple développé en C, inspiré de Nmap.  
+Permet de scanner un port unique ou une plage de ports sur une IP donnée, avec des threads pour accélérer le processus.
+
+## 📂 Structure du projet
+
+- `src/main.c` : point d’entrée, gère les arguments et lance le scan.  
+- `src/TCP.c` : logique de scan de ports TCP avec threads.  
+- `src/TCP.h` : fichier d’en-tête pour les fonctions TCP.  
+- `Makefile` : script de compilation.  
+- `.gitignore` : ignore les fichiers temporaires et le binaire.  
+
+## ⚙️ Prérequis
+
+- GCC (`gcc`) installé.  
+- Linux, macOS ou WSL pour Windows.  
+
+## 🚀 Compilation
+
+```bash
+make
+
+
+Scan TCP :
+# Scanner un port unique
+./scanner <IP> -p <PORT>
+
+# Scanner une plage de ports
+./scanner <IP> -p <PORT_DEBUT>-<PORT_FIN>
+
+# Exporter le résultat dans un fichier
+./scanner <IP> -p <PORT_DEBUT>-<PORT_FIN> -o <fichier_de_sortie.txt>
+
+# Exemple de test local
+nc -lvp 8080
+./scanner 127.0.0.1 -p 8080
+
+à la fin de votre utilisation :
+
+# Afin de supprimer les fichier temporaires .o par exemple.
+make clean   
